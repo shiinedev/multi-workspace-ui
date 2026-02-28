@@ -1,0 +1,13 @@
+import { DashboardShell } from "@/components/dashboard/layout/dashboard-shell";
+
+export default function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <DashboardShell initialWorkspace={{ type: "personal" }}>
+      {children}
+    </DashboardShell>
+  );
+}
