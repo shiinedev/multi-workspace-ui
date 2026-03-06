@@ -60,19 +60,9 @@ export const organizationNavigation: NavigationConfig = {
           icon: LayoutDashboard,
         },
         {
-          label: "Bookings",
-          href: "/bookings",
+          label: "Leads",
+          href: "/leads",
           icon: BookOpen,
-        },
-        {
-          label: "Services",
-          href: "/services",
-          icon: Wrench,
-        },
-        {
-          label: "Staff",
-          href: "/staff",
-          icon: Users,
         },
         {
           label: "AI Chatbot",
