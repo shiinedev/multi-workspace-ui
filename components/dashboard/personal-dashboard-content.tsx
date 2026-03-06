@@ -1,13 +1,23 @@
-"use client"
+"use client";
 
-import { Plus, Users } from "lucide-react"
-import { Card, CardContent } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { useWorkspace } from "@/context/workspace-context"
-import { organizations } from "@/config/mock-data"
+import { Plus, Users } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { organizations } from "@/config/mock-data";
+import { useSetAtom } from "jotai";
+import { activeWorksapceAtom } from "@/context/activeAtom";
+import { useRouter } from "next/navigation";
+import { Organization } from "@/types/navigation";
 
 export function PersonalDashboardContent() {
-  const { setOrganization } = useWorkspace()
+  console.log("Organizations", organizations);
+  const setActiveWorkspaceAtom = useSetAtom(activeWorksapceAtom);
+  const router = useRouter();
+
+  const handleSelectOrganization = (org: Organization) => {
+    setActiveWorkspaceAtom({ type: "organization", organization: org });
+    router.push(`/dashboard/organization/${org.slug}`);
+  };
 
   return (
     <div className="p-6">
@@ -34,7 +44,7 @@ export function PersonalDashboardContent() {
                 variant="outline"
                 size="sm"
                 className="h-7 text-xs"
-                onClick={() => setOrganization(org)}
+                onClick={() => handleSelectOrganization(org)}
               >
                 Open
               </Button>
@@ -55,5 +65,5 @@ export function PersonalDashboardContent() {
         </Card>
       </div>
     </div>
-  )
+  );
 }

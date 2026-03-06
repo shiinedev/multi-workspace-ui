@@ -10,13 +10,14 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { useWorkspace } from "@/context/workspace-context";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { useAtomValue } from "jotai";
+import { activeWorksapceAtom } from "@/context/activeAtom";
 
 export function BreadcrumbNav() {
-  const { workspace } = useWorkspace();
+  const activeWorksapce = useAtomValue(activeWorksapceAtom);
   const pathname = usePathname();
-  const isPersonal = workspace.type === "personal";
+  const isPersonal = activeWorksapce.type === "personal";
 
   const getPageName = (): string => {
     if (isPersonal) {
@@ -52,34 +53,39 @@ export function BreadcrumbNav() {
   return (
     <div
       className="w-full flex items-center gap-2 px-6 py-3 "
-      suppressHydrationWarning>
+      suppressHydrationWarning
+    >
       <Home className="size-4 text-muted-foreground" />
       <Breadcrumb className="w-full">
         <BreadcrumbList className="flex justify-between">
-        <BreadcrumbItem>
           <BreadcrumbItem>
-            <BreadcrumbLink
-              href={isPersonal ? "/dashboard" : "#"}
-              className="text-sm">
-              Home
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          {!isPersonal && workspace.organization && (
-            <>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbLink
-                  href={`/organization/${workspace.organization.slug}`}
-                  className="text-sm">
-                  {workspace.organization.name}
-                </BreadcrumbLink>
-              </BreadcrumbItem>
-            </>
-          )}
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage className="text-sm">{getPageName()}</BreadcrumbPage>
-          </BreadcrumbItem>
+            <BreadcrumbItem>
+              <BreadcrumbLink
+                href={isPersonal ? "/dashboard" : "#"}
+                className="text-sm"
+              >
+                Home
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            {!isPersonal && activeWorksapce.organization && (
+              <>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbLink
+                    href={`/organization/${activeWorksapce.organization.slug}`}
+                    className="text-sm"
+                  >
+                    {activeWorksapce.organization.name}
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+              </>
+            )}
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage className="text-sm">
+                {getPageName()}
+              </BreadcrumbPage>
+            </BreadcrumbItem>
           </BreadcrumbItem>
           <BreadcrumbItem>
             <ThemeToggle />

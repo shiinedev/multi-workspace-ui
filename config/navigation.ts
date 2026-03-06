@@ -11,8 +11,8 @@ import {
   Coins,
   Wrench,
   BookOpen,
-} from "lucide-react"
-import type { NavigationConfig } from "@/types/navigation"
+} from "lucide-react";
+import type { NavigationConfig, WorkspaceType } from "@/types/navigation";
 
 export const personalNavigation: NavigationConfig = {
   sections: [
@@ -31,23 +31,23 @@ export const personalNavigation: NavigationConfig = {
       items: [
         {
           label: "Profile",
-          href: "/dashboard/profile",
+          href: "/dashboard/user/profile",
           icon: UserCircle,
         },
         {
           label: "Security",
-          href: "/dashboard/security",
+          href: "/dashboard/user/security",
           icon: Shield,
         },
         {
           label: "Sessions",
-          href: "/dashboard/sessions",
+          href: "/dashboard/user/sessions",
           icon: Monitor,
         },
       ],
     },
   ],
-} as const
+} as const;
 
 export const organizationNavigation: NavigationConfig = {
   sections: [
@@ -107,12 +107,10 @@ export const organizationNavigation: NavigationConfig = {
       ],
     },
   ],
-} as const
+} as const;
 
-export function getNavigationConfig(
-  type: "personal" | "organization"
-): NavigationConfig {
-  return type === "personal" ? personalNavigation : organizationNavigation
+export function getNavigationConfig(type: WorkspaceType): NavigationConfig {
+  return type === "personal" ? personalNavigation : organizationNavigation;
 }
 
 /**
@@ -122,11 +120,11 @@ export function getNavigationConfig(
  */
 export function resolveNavHref(
   item: { href: string },
-  workspaceType: "personal" | "organization",
-  orgSlug?: string
+  workspaceType: WorkspaceType,
+  orgSlug?: string,
 ): string {
   if (workspaceType === "personal") {
-    return item.href
+    return item.href;
   }
-  return `/dashboard/organization/${orgSlug}${item.href}`
+  return `/dashboard/organization/${orgSlug}${item.href}`;
 }

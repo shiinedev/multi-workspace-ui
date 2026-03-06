@@ -1,11 +1,11 @@
-import type { Organization, User } from "@/types/navigation"
+import type { Organization, User } from "@/types/navigation";
 
 export const currentUser: User = {
   id: "user-1",
   name: "James Scott",
   email: "james.scott@gmail.com",
   avatar: "",
-}
+};
 
 export const organizations: Organization[] = [
   {
@@ -22,11 +22,11 @@ export const organizations: Organization[] = [
   },
   {
     id: "org-3",
-    name: "New one",
+    name: "My organization",
     slug: "new-one",
-    memberCount: 1,
+    memberCount: 5,
   },
-]
+];
 
 export const dashboardStats = [
   {
@@ -81,7 +81,7 @@ export const dashboardStats = [
       { month: "Nov 25", value: 35 },
     ],
   },
-]
+];
 
 export const emailsSentChartData = [
   { date: "Oct 5", sent: 120, delivered: 110, bounced: 10 },
@@ -99,4 +99,4 @@ export const emailsSentChartData = [
   { date: "Dec 4", sent: 290, delivered: 285, bounced: 5 },
   { date: "Dec 9", sent: 340, delivered: 330, bounced: 10 },
   { date: "Dec 15", sent: 360, delivered: 350, bounced: 10 },
-]
+];

@@ -7,15 +7,17 @@ import {
   SidebarHeader,
   SidebarRail,
 } from "@/components/ui/sidebar";
-import { useWorkspace } from "@/context/workspace-context";
+
 import { getNavigationConfig } from "@/config/navigation";
 import { WorkspaceSwitcher } from "@/components/dashboard/layout/workspace-switcher";
 import { SidebarNav } from "@/components/dashboard/layout/sidebar-nav";
 import { UserFooter } from "@/components/dashboard/layout/user-footer";
+import { useAtomValue } from "jotai";
+import { activeWorksapceAtom } from "@/context/activeAtom";
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
-  const { workspace } = useWorkspace();
-  const navConfig = getNavigationConfig(workspace.type);
+  const activeType = useAtomValue(activeWorksapceAtom);
+  const navConfig = getNavigationConfig(activeType.type);
 
   return (
     <Sidebar collapsible="icon" {...props}>

@@ -1,50 +1,61 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Check, ChevronsUpDown, Plus, Search, User } from "lucide-react"
+import { useState } from "react";
+import { Check, ChevronsUpDown, Plus, Search, User } from "lucide-react";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover"
-import { Input } from "@/components/ui/input"
-import { Separator } from "@/components/ui/separator"
+} from "@/components/ui/popover";
+import { Input } from "@/components/ui/input";
+import { Separator } from "@/components/ui/separator";
 import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
   useSidebar,
-} from "@/components/ui/sidebar"
-import { cn } from "@/lib/utils"
-import { useWorkspace } from "@/context/workspace-context"
-import { organizations } from "@/config/mock-data"
-import type { Organization } from "@/types/navigation"
+} from "@/components/ui/sidebar";
+import { cn } from "@/lib/utils";
+// import { useWorkspace } from "@/context/workspace-context"
+import { organizations } from "@/config/mock-data";
+import type { Organization } from "@/types/navigation";
+import { useAtom, useAtomValue, useSetAtom } from "jotai";
+import { activeWorksapceAtom } from "@/context/activeAtom";
+import { useRouter } from "next/navigation";
 
 export function WorkspaceSwitcher() {
-  const [open, setOpen] = useState(false)
-  const [search, setSearch] = useState("")
-  const { workspace, setPersonal, setOrganization } = useWorkspace()
-  const { isMobile } = useSidebar()
+  const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const router = useRouter();
 
-  const isPersonal = workspace.type === "personal"
+  const { isMobile } = useSidebar();
+
+  const activeWorkspace = useAtomValue(activeWorksapceAtom);
+  const setActive = useSetAtom(activeWorksapceAtom);
+
+  const isPersonal = activeWorkspace.type === "personal";
   const currentLabel = isPersonal
     ? "Personal"
-    : workspace.organization?.name ?? "Personal"
+    : (activeWorkspace.organization?.name ?? "Organization");
 
   const filteredOrgs = organizations.filter((org) =>
-    org.name.toLowerCase().includes(search.toLowerCase())
-  )
+    org.name.toLowerCase().includes(search.toLowerCase()),
+  );
 
   function handleSelectPersonal() {
-    setPersonal()
-    setOpen(false)
-    setSearch("")
+    // setPersonal()
+    setActive({ type: "personal", organization: null });
+    setOpen(false);
+    setSearch("");
+    router.push("/dashboard/user");
   }
 
   function handleSelectOrg(org: Organization) {
-    setOrganization(org)
-    setOpen(false)
-    setSearch("")
+    // setOrganization(org)
+    setActive({ type: "organization", organization: org });
+    setOpen(false);
+    setSearch("");
+    router.push(`/dashboard/organization/${org.slug}`);
   }
 
   const triggerIcon = isPersonal ? (
@@ -53,7 +64,7 @@ export function WorkspaceSwitcher() {
     <span className="flex size-4 shrink-0 items-center justify-center rounded-sm bg-foreground text-background text-[10px] font-semibold">
       {currentLabel.charAt(0)}
     </span>
-  )
+  );
 
   return (
     <SidebarMenu>
@@ -65,13 +76,7 @@ export function WorkspaceSwitcher() {
               className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
             >
               <div className="flex aspect-square size-8 items-center justify-center rounded-lg border bg-sidebar-accent text-sidebar-accent-foreground">
-                {isPersonal ? (
-                  <User className="size-4" />
-                ) : (
-                  <span className="text-sm font-semibold">
-                    {currentLabel.charAt(0)}
-                  </span>
-                )}
+                {triggerIcon}
               </div>
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-semibold">{currentLabel}</span>
@@ -100,7 +105,7 @@ export function WorkspaceSwitcher() {
                 onClick={handleSelectPersonal}
                 className={cn(
                   "flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm cursor-pointer hover:bg-accent",
-                  isPersonal && "bg-accent"
+                  isPersonal && "bg-accent",
                 )}
               >
                 <User className="size-5 shrink-0" />
@@ -117,8 +122,8 @@ export function WorkspaceSwitcher() {
               </p>
               {filteredOrgs.map((org) => {
                 const isSelected =
-                  workspace.type === "organization" &&
-                  workspace.organization?.id === org.id
+                  activeWorkspace.type === "organization" &&
+                  activeWorkspace.organization?.id === org.id;
                 return (
                   <button
                     type="button"
@@ -126,7 +131,7 @@ export function WorkspaceSwitcher() {
                     onClick={() => handleSelectOrg(org)}
                     className={cn(
                       "flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm cursor-pointer hover:bg-accent",
-                      isSelected && "bg-accent"
+                      isSelected && "bg-accent",
                     )}
                   >
                     <span className="flex size-5 shrink-0 items-center justify-center rounded-sm bg-muted text-xs font-semibold">
@@ -139,7 +144,7 @@ export function WorkspaceSwitcher() {
                       <Check className="size-4 shrink-0 text-primary" />
                     )}
                   </button>
-                )
+                );
               })}
             </div>
             <Separator />
@@ -156,5 +161,5 @@ export function WorkspaceSwitcher() {
         </Popover>
       </SidebarMenuItem>
     </SidebarMenu>
-  )
+  );
 }

@@ -1,27 +1,30 @@
-"use client"
+"use client";
 
-import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { useWorkspace } from "@/context/workspace-context"
-import { resolveNavHref } from "@/config/navigation"
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { resolveNavHref } from "@/config/navigation";
 import {
   SidebarGroup,
   SidebarGroupLabel,
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
-} from "@/components/ui/sidebar"
-import type { NavSection } from "@/types/navigation"
+} from "@/components/ui/sidebar";
+import type { NavSection } from "@/types/navigation";
+import { useAtomValue } from "jotai";
+import { activeWorksapceAtom } from "@/context/activeAtom";
 
 interface SidebarNavProps {
-  sections: NavSection[]
+  sections: NavSection[];
 }
 
 export function SidebarNav({ sections }: SidebarNavProps) {
-  const pathname = usePathname()
-  const { workspace } = useWorkspace()
+  const pathname = usePathname();
+  const activeWorksapce = useAtomValue(activeWorksapceAtom);
   const orgSlug =
-    workspace.type === "organization" ? workspace.organization?.slug : undefined
+    activeWorksapce.type === "organization"
+      ? activeWorksapce.organization?.slug
+      : undefined;
 
   return (
     <>
@@ -30,9 +33,13 @@ export function SidebarNav({ sections }: SidebarNavProps) {
           <SidebarGroupLabel>{section.title}</SidebarGroupLabel>
           <SidebarMenu>
             {section.items.map((item) => {
-              const resolvedHref = resolveNavHref(item, workspace.type, orgSlug)
-              const isActive = pathname === resolvedHref
-              const Icon = item.icon
+              const resolvedHref = resolveNavHref(
+                item,
+                activeWorksapce.type,
+                orgSlug,
+              );
+              const isActive = pathname === resolvedHref;
+              const Icon = item.icon;
 
               return (
                 <SidebarMenuItem key={item.href}>
@@ -47,11 +54,11 @@ export function SidebarNav({ sections }: SidebarNavProps) {
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
-              )
+              );
             })}
           </SidebarMenu>
         </SidebarGroup>
       ))}
     </>
-  )
+  );
 }
